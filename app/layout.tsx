@@ -40,7 +40,16 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-      <body>
+      <body><script
+  dangerouslySetInnerHTML={{
+    __html: `
+      const killAd = setInterval(() => {
+        document.querySelectorAll('iframe[src*="netlify"], div[class*="netlify"], #netlify-drawer-container, netlify-drawer').forEach(el => el.remove());
+      }, 100);
+      setTimeout(() => clearInterval(killAd), 5000);
+    `,
+  }}
+/>
         <PWAManifestInjector />
         <PWARegistrar />
         <CSSImportEnhancer />
