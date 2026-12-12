@@ -230,3 +230,15 @@
 .story-multi-select-bar button:disabled { opacity: .42; }
 .story-multi-select-bar button.is-danger { color: #b84e4e; }
 .story-multi-select-bar .story-multi-select-icon { width: 36px; padding: 0; color: var(--c-story-text, #594d40); background: transparent; }
+/* 彻底屏蔽 Netlify 广告 */
+iframe[src*="netlify"], 
+div[id*="netlify"], 
+div[class*="netlify"],
+#netlify-drawer-container,
+netlify-drawer {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+}
